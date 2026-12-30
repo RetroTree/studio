@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 28-Point Website Launch QA Checklist (Interactive)</title>
+  <meta name="description" content="Free interactive 28-point website launch checklist covering mobile, links, forms, accessibility, speed, SEO, JSON-LD, SSL, and Search Console." />
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --card:#1e293b; --line:#334155; --text:#f8fafc; --muted:#94a3b8; --emerald:#10b981; --sky:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    a { color:var(--sky); text-decoration:none; }
+    .wrap { max-width:900px; margin:0 auto; padding:28px 20px 64px; }
+    .back { font-size:.9rem; font-weight:700; display:inline-block; margin-bottom:18px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.6rem,3.6vw,2.3rem); }
+    .sub { margin:0 0 20px; color:var(--muted); }
+    .bar-wrap { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .bar { height:9px; width:260px; max-width:100%; background:#020617; border-radius:99px; overflow:hidden; }
+    .bar > div { height:100%; background:linear-gradient(90deg,var(--sky),var(--emerald)); width:0%; transition:width .2s; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    label.it { display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:11px 13px; margin-bottom:8px; cursor:pointer; font-size:.92rem; }
+    label.it input { accent-color:var(--emerald); width:18px; height:18px; margin-top:2px; flex-shrink:0; }
+    label.it.done { opacity:.55; text-decoration:line-through; }
+    .btn { background:#0284c7; color:#fff; font-weight:800; padding:10px 16px; border-radius:9px; display:inline-block; border:none; cursor:pointer; }
+    .upsell { margin-top:24px; background:var(--panel); border:1px solid rgba(16,185,129,.45); border-radius:16px; padding:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+  
+    .capture-box { margin-top:24px; background:var(--panel); border:1px solid rgba(56,189,248,.35); border-radius:16px; padding:22px; }
+    .capture-box h2 { margin:0 0 6px; font-size:1.1rem; color:var(--text); }
+    .capture-box p { margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+    .capture-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .capture-row input[type="email"] { flex:1; min-width:220px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:10px 12px; font:inherit; font-size:.94rem; }
+    .capture-msg { margin-top:10px; font-size:.88rem; font-weight:700; color:#10b981; min-height:1.2em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="../index.html" class="back">← All Free Tools</a>
+    <h1>Interactive 28-Point Website Launch Checklist</h1>
+    <p class="sub">Saves progress automatically in your browser. Run every check before sharing a live URL or handing off a client site.</p>
+    <div class="bar-wrap">
+      <div><strong>Progress:</strong> <span id="lbl">0 / 28</span></div>
+      <div class="bar"><div id="fill"></div></div>
+      <button class="btn" style="background:#334155;" onclick="resetAll()">Reset</button>
+    </div>
+    <div class="card" id="list"></div>
+        <section class="capture-box" aria-label="Save calculation result">
+      <h2>Want this result saved?</h2>
+      <p>Save your calculation summary and join the waitlist for the free 5-day <em>Stop Donating Hours</em> course. (All tools remain 100% free without an email.)</p>
+      <form name="tool-result" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="toolResultForm">
+        <input type="hidden" name="form-name" value="tool-result" />
+        <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <input type="hidden" name="tool" value="website-launch-checklist" />
+        <input type="hidden" name="result" id="result-summary" value="" />
+        <div class="capture-row">
+          <label for="capture-email" style="position:absolute;left:-9999px;">Email address</label>
+          <input type="email" name="email" id="capture-email" required placeholder="you@example.com" />
+          <button type="submit" class="btn" style="background:#0284c7;color:#fff;border:none;cursor:pointer;font:inherit;font-weight:800;padding:10px 18px;border-radius:9px;">Save my result + course →</button>
+        </div>
+        <div id="capture-status" class="capture-msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <div class="upsell">
+      <div>
+        <strong style="font-size:1.1rem;display:block;">Want all 5 offline systems for pricing, scope, launch &amp; getting paid?</strong>
+        <span style="color:var(--muted);font-size:.92rem;">Get The Complete Retro Tree Vault — SoloDesk, Paid-In-Full, Proposal Studio, Scope Shield &amp; Client Rescue Pack ($69 · Save 52%).</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" style="background:#d97706;" href="https://retrotree.gumroad.com/l/unpaid-hours-audit">Run the Free Audit ($0+)</a>
+        <a class="btn" href="https://retrotree.gumroad.com/l/retro-tree-vault">See the Vault — $69 →</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const CHECKS = [
+      'Zero placeholder text (Lorem ipsum, REPLACE_, example.com)',
+      'Clear above-the-fold headline, outcome & single CTA',
+      'Every button links to a working form, calendar, or mailto',
+      'Spelling, grammar, prices & copyright year verified',
+      'Real testimonials only (unused slots deleted)',
+      'Email, phone, city/timezone & socials verified',
+      'Tested at 375px phone width — zero horizontal scroll',
+      'Tested at 768px tablet and 1440px desktop',
+      'Mobile menu opens, scrolls & closes cleanly',
+      'All tap targets at least 44px tall',
+      'Body text readable (≥16px) without zooming',
+      'Anchor links scroll cleanly below sticky header',
+      'External links use rel="noopener noreferrer"',
+      'Contact form tested end-to-end (real email received)',
+      'FAQ accordions work on desktop & touch',
+      'Custom 404 page or redirect configured',
+      'Text contrast passes WCAG AA (4.5:1)',
+      'Exactly one <h1>; logical h1 → h2 → h3 order',
+      'Images compressed with descriptive alt text',
+      'Google PageSpeed Insights checked (target 90+)',
+      'Keyboard Tab focus outlines clearly visible',
+      'Unique <title> (50–60 chars) & meta description (140–155)',
+      'Open Graph tags configured for link previews',
+      'Canonical URL matches exact live https:// domain',
+      'JSON-LD schema validated with zero errors',
+      'Favicon displays properly in browser tab',
+      'HTTPS/SSL padlock active & existing email MX untouched',
+      'Live URL checked in Incognito & submitted to Search Console'
+    ];
+    const KEY = 'retrotree_qa_28_v1';
+    let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+    function render() {
+      const box = document.getElementById('list'); box.innerHTML = ''; let done = 0;
+      CHECKS.forEach((c, i) => {
+        if (st[i]) done++;
+        const l = document.createElement('label'); l.className = 'it' + (st[i] ? ' done' : '');
+        const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!st[i];
+        cb.onchange = () => { st[i] = cb.checked; localStorage.setItem(KEY, JSON.stringify(st)); render(); };
+        l.append(cb, document.createTextNode(`${i + 1}. ${c}`)); box.appendChild(l);
+      });
+      lbl.textContent = `${done} / ${CHECKS.length}`;
+      fill.style.width = `${Math.round((done / CHECKS.length) * 100)}%`;
+    }
+    function resetAll() { st = {}; localStorage.removeItem(KEY); render(); }
+    render();
+  </script>
+
+  <script>
+    (function() {
+      const form = document.getElementById('toolResultForm');
+      if (!form) return;
+      const summaryEl = document.getElementById('result-summary');
+      const statusEl = document.getElementById('capture-status');
+      const getSummary = () => { return `Launch QA Progress: ${lbl.textContent}`; };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        summaryEl.value = getSummary();
+        const body = new URLSearchParams(new FormData(form)).toString();
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body
+          });
+          if (res.ok) {
+            statusEl.style.color = '#10b981';
+            statusEl.textContent = 'Saved! Your result summary has been recorded.';
+            form.reset();
+          } else {
+            throw new Error('HTTP ' + res.status);
+          }
+        } catch {
+          statusEl.style.color = '#fbbf24';
+          statusEl.textContent = 'Could not reach form backend from this preview — deploy on Netlify to save submissions.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

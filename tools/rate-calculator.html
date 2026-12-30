@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Freelance Web Designer Rate Calculator (Hourly &amp; Project Packages)</title>
+  <meta name="description" content="Free calculator for freelance web designers: enter your income goal, expenses, taxes, and billable hours to get your real hourly rate and fixed website package prices." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Web Designer Rate Calculator",
+    "applicationCategory": "BusinessApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --card:#1e293b; --line:#334155; --text:#f8fafc; --muted:#94a3b8; --amber:#fbbf24; --sky:#38bdf8; --green:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    a { color:var(--sky); text-decoration:none; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    .back { font-size:.9rem; font-weight:700; display:inline-block; margin-bottom:18px; }
+    .pill { display:inline-block; background:rgba(251,191,36,.15); color:var(--amber); font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.6rem,3.6vw,2.3rem); }
+    .sub { margin:0 0 24px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+    .field { display:grid; gap:4px; margin-bottom:12px; }
+    .field label { font-size:.84rem; font-weight:700; color:#cbd5e1; }
+    .field input { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; }
+    .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px; }
+    .kpi span { font-size:.82rem; color:var(--muted); display:block; }
+    .kpi strong { font-size:2.1rem; color:var(--amber); }
+    .tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+    .tier { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center; }
+    .tier small { display:block; font-size:.75rem; color:var(--muted); }
+    .tier strong { display:block; font-size:1.25rem; color:var(--sky); margin-top:2px; }
+    .upsell { margin-top:26px; background:var(--panel); border:1px solid rgba(56,189,248,.4); border-radius:16px; padding:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .btn { background:#0284c7; color:#fff; font-weight:800; padding:11px 18px; border-radius:10px; display:inline-block; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    @media (max-width:740px){ .grid,.tiers{ grid-template-columns:1fr; } }
+  
+    .capture-box { margin-top:24px; background:var(--panel); border:1px solid rgba(56,189,248,.35); border-radius:16px; padding:22px; }
+    .capture-box h2 { margin:0 0 6px; font-size:1.1rem; color:var(--text); }
+    .capture-box p { margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+    .capture-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .capture-row input[type="email"] { flex:1; min-width:220px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:10px 12px; font:inherit; font-size:.94rem; }
+    .capture-msg { margin-top:10px; font-size:.88rem; font-weight:700; color:#10b981; min-height:1.2em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="../index.html" class="back">← All Free Tools</a>
+    <div><span class="pill">Free Tool · Zero Signup</span></div>
+    <h1>Freelance Web Designer Rate Calculator</h1>
+    <p class="sub">Stop guessing quotes. Enter your real monthly numbers to find your minimum sustainable hourly rate and fixed project packages.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="field"><label for="income">Desired Monthly Take-Home Income ($)</label><input id="income" type="number" value="4000" /></div>
+        <div class="field"><label for="exp">Monthly Business Expenses ($)</label><input id="exp" type="number" value="350" /></div>
+        <div class="field"><label for="tax">Tax &amp; Safety Buffer (%)</label><input id="tax" type="number" value="25" /></div>
+        <div class="field"><label for="hrs">Billable Client Hours / Week</label><input id="hrs" type="number" value="20" /></div>
+        <div class="field"><label for="wks">Working Weeks / Year</label><input id="wks" type="number" value="46" /></div>
+      </div>
+      <div class="card">
+        <div class="kpi"><span>Minimum Sustainable Hourly Rate</span><strong id="hourly">$0/hr</strong></div>
+        <div class="kpi"><span>Required Annual Gross Revenue</span><strong id="annual" style="color:var(--green);">$0</strong></div>
+        <div style="font-size:.86rem;color:#cbd5e1;font-weight:700;">Suggested Fixed Project Packages (includes 15% buffer)</div>
+        <div class="tiers">
+          <div class="tier"><small>Starter (8h)</small><strong id="t1">$0</strong></div>
+          <div class="tier"><small>Launch Site (18h)</small><strong id="t2">$0</strong></div>
+          <div class="tier"><small>Growth (32h)</small><strong id="t3">$0</strong></div>
+        </div>
+      </div>
+    </div>
+        <section class="capture-box" aria-label="Save calculation result">
+      <h2>Want this result saved?</h2>
+      <p>Save your calculation summary and join the waitlist for the free 5-day <em>Stop Donating Hours</em> course. (All tools remain 100% free without an email.)</p>
+      <form name="tool-result" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="toolResultForm">
+        <input type="hidden" name="form-name" value="tool-result" />
+        <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <input type="hidden" name="tool" value="rate-calculator" />
+        <input type="hidden" name="result" id="result-summary" value="" />
+        <div class="capture-row">
+          <label for="capture-email" style="position:absolute;left:-9999px;">Email address</label>
+          <input type="email" name="email" id="capture-email" required placeholder="you@example.com" />
+          <button type="submit" class="btn" style="background:#0284c7;color:#fff;border:none;cursor:pointer;font:inherit;font-weight:800;padding:10px 18px;border-radius:9px;">Save my result + course →</button>
+        </div>
+        <div id="capture-status" class="capture-msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <div class="upsell">
+      <div>
+        <strong style="font-size:1.1rem;display:block;">Want all 5 offline freelance systems in one Vault?</strong>
+        <span style="color:var(--muted);font-size:.92rem;">Measure your unpaid-hour leaks free ($0+), or get The Complete Retro Tree Vault — 5 offline systems for $69 ($145 value, Save 52%).</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-amber" href="https://retrotree.gumroad.com/l/unpaid-hours-audit">Run the Free Audit ($0+)</a>
+        <a class="btn" href="https://retrotree.gumroad.com/l/retro-tree-vault">See the Vault — $69</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ids = ['income','exp','tax','hrs','wks'];
+    const r50 = n => Math.ceil(n / 50) * 50;
+    function calc() {
+      const inc = parseFloat(income.value) || 0;
+      const e = parseFloat(exp.value) || 0;
+      const tx = Math.min(80, parseFloat(tax.value) || 0) / 100;
+      const h = Math.max(1, parseFloat(hrs.value) || 1);
+      const w = Math.max(1, parseFloat(wks.value) || 1);
+      const gross = ((inc + e) * 12) / (1 - tx);
+      const rate = Math.ceil(gross / (h * w));
+      hourly.textContent = `$${rate}/hr`;
+      annual.textContent = `$${Math.round(gross).toLocaleString()}/yr`;
+      t1.textContent = `$${r50(rate * 8 * 1.15).toLocaleString()}`;
+      t2.textContent = `$${r50(rate * 18 * 1.15).toLocaleString()}`;
+      t3.textContent = `$${r50(rate * 32 * 1.15).toLocaleString()}`;
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+
+  <script>
+    (function() {
+      const form = document.getElementById('toolResultForm');
+      if (!form) return;
+      const summaryEl = document.getElementById('result-summary');
+      const statusEl = document.getElementById('capture-status');
+      const getSummary = () => { return `Hourly: ${hourly.textContent} | Annual: ${annual.textContent} | Starter: ${t1.textContent}, Launch: ${t2.textContent}, Growth: ${t3.textContent}`; };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        summaryEl.value = getSummary();
+        const body = new URLSearchParams(new FormData(form)).toString();
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body
+          });
+          if (res.ok) {
+            statusEl.style.color = '#10b981';
+            statusEl.textContent = 'Saved! Your result summary has been recorded.';
+            form.reset();
+          } else {
+            throw new Error('HTTP ' + res.status);
+          }
+        } catch {
+          statusEl.style.color = '#fbbf24';
+          statusEl.textContent = 'Could not reach form backend from this preview — deploy on Netlify to save submissions.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

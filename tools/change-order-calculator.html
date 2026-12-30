@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Scope Creep &amp; Change Order Calculator | Retro Tree Tools</title>
+  <meta name="description" content="Calculate a fair flat fee for out-of-scope client requests and generate a polite, ready-to-send email reply in 10 seconds." />
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --card:#1e293b; --line:#334155; --text:#f8fafc; --muted:#94a3b8; --coral:#fb7185; --amber:#fbbf24; --sky:#38bdf8; --green:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    a { color:var(--sky); text-decoration:none; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    .back { font-size:.9rem; font-weight:700; display:inline-block; margin-bottom:18px; }
+    .pill { display:inline-block; background:rgba(251,113,133,.15); color:var(--coral); font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.6rem,3.6vw,2.3rem); }
+    .sub { margin:0 0 24px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+    .field { display:grid; gap:4px; margin-bottom:12px; }
+    .field label { font-size:.84rem; font-weight:700; color:#cbd5e1; }
+    .field input, .field select { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; }
+    .total { background:var(--card); border:1px solid rgba(251,113,133,.4); border-radius:12px; padding:16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; }
+    .total strong { font-size:2rem; color:var(--amber); }
+    pre { background:#020617; border:1px solid var(--line); border-radius:10px; padding:14px; white-space:pre-wrap; font-size:.84rem; color:#e2e8f0; }
+    .btn { background:#e11d48; color:#fff; border:none; padding:10px 16px; border-radius:9px; font-weight:800; cursor:pointer; display:inline-block; }
+    .upsell { margin-top:26px; background:var(--panel); border:1px solid rgba(251,113,133,.4); border-radius:16px; padding:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    @media (max-width:780px){ .grid{ grid-template-columns:1fr; } }
+  
+    .capture-box { margin-top:24px; background:var(--panel); border:1px solid rgba(56,189,248,.35); border-radius:16px; padding:22px; }
+    .capture-box h2 { margin:0 0 6px; font-size:1.1rem; color:var(--text); }
+    .capture-box p { margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+    .capture-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .capture-row input[type="email"] { flex:1; min-width:220px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:10px 12px; font:inherit; font-size:.94rem; }
+    .capture-msg { margin-top:10px; font-size:.88rem; font-weight:700; color:#10b981; min-height:1.2em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="../index.html" class="back">← All Free Tools</a>
+    <div><span class="pill">Free Tool · Margin Guard</span></div>
+    <h1>Scope Creep &amp; Change Order Calculator</h1>
+    <p class="sub">Stop doing "just one quick favor" for free. Quote fairly and copy a warm, firm client reply instantly.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="field"><label for="cn">Client First Name</label><input id="cn" value="Sam" /></div>
+        <div class="field"><label for="req">Extra Request</label><input id="req" value="a Case Studies page with 3 project layouts" /></div>
+        <div class="field"><label for="hrs">Estimated Hours</label><input id="hrs" type="number" min="0.5" step="0.5" value="4" /></div>
+        <div class="field"><label for="rate">Your Hourly Rate ($)</label><input id="rate" type="number" min="1" value="85" /></div>
+        <div class="field"><label for="rush">Turnaround Urgency</label>
+          <select id="rush">
+            <option value="1">Standard pace (+0%)</option>
+            <option value="1.25">Priority / this week (+25%)</option>
+            <option value="1.5">Rush / 48-hour (+50%)</option>
+          </select>
+        </div>
+        <div class="field"><label for="days">Added Business Days</label><input id="days" type="number" min="0" value="2" /></div>
+      </div>
+      <div class="card">
+        <div class="total">
+          <div><div style="font-size:.82rem;color:#cbd5e1;">Recommended Change Order Fee</div><div id="bd" style="font-size:.78rem;color:#94a3b8;"></div></div>
+          <strong id="price">$395</strong>
+        </div>
+        <pre id="reply"></pre>
+        <button class="btn" onclick="copyR()">Copy Polite Reply</button>
+        <span id="ok" style="color:var(--green);font-weight:700;font-size:.85rem;margin-left:8px;"></span>
+      </div>
+    </div>
+        <section class="capture-box" aria-label="Save calculation result">
+      <h2>Want this result saved?</h2>
+      <p>Save your calculation summary and join the waitlist for the free 5-day <em>Stop Donating Hours</em> course. (All tools remain 100% free without an email.)</p>
+      <form name="tool-result" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="toolResultForm">
+        <input type="hidden" name="form-name" value="tool-result" />
+        <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <input type="hidden" name="tool" value="change-order-calculator" />
+        <input type="hidden" name="result" id="result-summary" value="" />
+        <div class="capture-row">
+          <label for="capture-email" style="position:absolute;left:-9999px;">Email address</label>
+          <input type="email" name="email" id="capture-email" required placeholder="you@example.com" />
+          <button type="submit" class="btn" style="background:#0284c7;color:#fff;border:none;cursor:pointer;font:inherit;font-weight:800;padding:10px 18px;border-radius:9px;">Save my result + course →</button>
+        </div>
+        <div id="capture-status" class="capture-msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <div class="upsell">
+      <div>
+        <strong style="font-size:1.1rem;display:block;">Need all boundary scripts, SOW clauses &amp; Change Order templates?</strong>
+        <span style="color:var(--muted);font-size:.92rem;">Measure your annual scope-creep leak free ($0+) or unlock all 5 offline systems in The Complete Retro Tree Vault ($69 · Save 52%).</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" style="background:#059669;" href="https://retrotree.gumroad.com/l/unpaid-hours-audit">Run the Free Audit ($0+)</a>
+        <a class="btn" style="background:#0284c7;" href="https://retrotree.gumroad.com/l/retro-tree-vault">See the Vault — $69</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ids = ['cn','req','hrs','rate','rush','days'];
+    function calc() {
+      const n = cn.value.trim() || 'there';
+      const rq = req.value.trim() || 'this add-on';
+      const h = parseFloat(hrs.value) || 0;
+      const r = parseFloat(rate.value) || 0;
+      const rs = parseFloat(rush.value) || 1;
+      const d = parseInt(days.value, 10) || 0;
+      const total = Math.ceil((h * r * 1.15 * rs) / 5) * 5;
+      price.textContent = `$${total}`;
+      bd.textContent = `${h}h × $${r} + 15% buffer × ${rs}x`;
+      reply.textContent = `Hi ${n},\n\nLove the idea of adding ${rq}! Since that sits outside our current Phase 1 scope, here are two easy options:\n\n1. Add it now via Change Order for $${total} (+${d} business day${d===1?'':'s'}, 1 revision round included).\n2. Keep launch on schedule and knock it out in Phase 2 right after we go live.\n\nReply "Approved — Option 1" or "Option 2" and I'll handle it!`;
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+    async function copyR(){ try { await navigator.clipboard.writeText(reply.textContent); } catch {} ok.textContent='Copied!'; setTimeout(()=>ok.textContent='',1800); }
+    calc();
+  </script>
+
+  <script>
+    (function() {
+      const form = document.getElementById('toolResultForm');
+      if (!form) return;
+      const summaryEl = document.getElementById('result-summary');
+      const statusEl = document.getElementById('capture-status');
+      const getSummary = () => { return `Fee: ${price.textContent} (${bd.textContent}) | Request: ${req.value.trim()}`; };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        summaryEl.value = getSummary();
+        const body = new URLSearchParams(new FormData(form)).toString();
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body
+          });
+          if (res.ok) {
+            statusEl.style.color = '#10b981';
+            statusEl.textContent = 'Saved! Your result summary has been recorded.';
+            form.reset();
+          } else {
+            throw new Error('HTTP ' + res.status);
+          }
+        } catch {
+          statusEl.style.color = '#fbbf24';
+          statusEl.textContent = 'Could not reach form backend from this preview — deploy on Netlify to save submissions.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
