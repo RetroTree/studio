@@ -1,0 +1,23 @@
+# Retro Tree — Offline-First Tools for Freelance Web Designers
+> Stop donating unpaid hours. Five free tools and one complete offline Vault ($69) to price, propose, protect scope, and get paid in full — without monthly software.
+
+## Core Offers
+- Free Unpaid-Hours Audit ($0+): https://retrotree.gumroad.com/l/unpaid-hours-audit
+- The Complete Retro Tree Vault ($69 — 5 offline systems, $145 standalone value, Save 52%, 14-day refund): https://retrotree.gumroad.com/l/retro-tree-vault
+- Simple Invoice & Receipt Maker (₹249 India UPI — GST, 7-day due terms & 2% late fee PDF): https://topmate.io/retrotree/2483350
+
+## Storefronts
+- Gumroad ($): https://retrotree.gumroad.com/
+- Topmate (₹ UPI): https://topmate.io/retrotree
+- Itch.io ($): https://retrotree.itch.io/
+
+## Free Resources On This Site
+- Hire Retro Tree (Done-For-You Websites & Audits): https://retrotree.netlify.app/hire/
+- Free Rate Calculator: https://retrotree.netlify.app/tools/rate-calculator.html
+- Free Change Order Calculator: https://retrotree.netlify.app/tools/change-order-calculator.html
+- Free 28-Point Launch Checklist: https://retrotree.netlify.app/tools/website-launch-checklist.html
+- Free Invoice Generator: https://retrotree.netlify.app/tools/invoice-generator.html
+- Free Proposal Generator: https://retrotree.netlify.app/tools/proposal-generator.html
+- India GST + UPI Invoice Guide: https://retrotree.netlify.app/guides/gst-upi-freelance-invoice-india.html
+- Unpaid-Hours Audit Guide: https://retrotree.netlify.app/guides/unpaid-hours-audit-freelance-guide.html
+- Sitemap: https://retrotree.netlify.app/sitemap.xml

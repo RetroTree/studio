@@ -25,10 +25,10 @@
     a { color:inherit; text-decoration:none; }
     .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
     header { border-bottom:1px solid var(--line); background:rgba(11,17,32,.9); position:sticky; top:0; backdrop-filter:blur(10px); z-index:20; }
-    .nav { display:flex; align-items:center; justify-content:space-between; height:68px; gap:14px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:68px; padding:10px 0; gap:12px; flex-wrap:wrap; }
     .brand { font-weight:900; letter-spacing:-0.02em; font-size:1.05rem; }
     .brand span { color:var(--sky); }
-    .nav-links { display:flex; gap:18px; align-items:center; font-size:.9rem; color:var(--muted); font-weight:600; }
+    .nav-links { display:flex; gap:16px; align-items:center; flex-wrap:wrap; font-size:.9rem; color:var(--muted); font-weight:600; }
     .nav-links a:hover { color:#fff; }
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 20px; border-radius:10px; font-weight:800; font-size:.92rem; transition:.15s; border:1px solid transparent; cursor:pointer; }
     .btn-primary { background:#0284c7; color:#fff; }
@@ -58,36 +58,36 @@
     .km span { font-size:.86rem; color:var(--muted); display:block; margin-bottom:10px; }
     .km a { color:var(--sky); font-weight:700; font-size:.88rem; }
     footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:.88rem; text-align:center; }
-    @media (max-width:860px){ .grid,.bundle,.kits-mini{ grid-template-columns:1fr; } }
+    @media (max-width:860px){ .grid,.bundle,.kits-mini{ grid-template-columns:1fr; } .nav{ justify-content:center; } .nav-links{ justify-content:center; gap:10px 14px; font-size:.84rem; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class='brand' href='/studio/'>Retro<span>Tree</span> Tools</a>
+      <a href="index.html" class="brand">Retro<span>Tree</span> Tools</a>
       <nav class="nav-links">
         <a href="catalog/">Catalog</a>
         <a href="showcase/">Showcase</a>
         <a href="prompts/">Prompts</a>
         <a href="hire/">Hire Us</a>
-        <a href='/tools/rate-calculator'>Rate Calc</a>
+        <a href="tools/rate-calculator.html">Rate Calc</a>
         <a href="https://retrotree.itch.io/" target="_blank">Itch.io</a>
         <a href="https://topmate.io/retrotree" target="_blank">UPI Store (&#8377;)</a>
-        <a href="https://retrotree.gumroad.com/l/retro-tree-vault" class="btn btn-primary" style="padding:8px 14px;font-size:.84rem;">Retro Tree Vault ($69)</a>
+        <a href="https://retrotree.gumroad.com/l/retro-tree-vault" class="btn btn-primary" style="padding:8px 14px;font-size:.84rem;" target="_blank" rel="noopener noreferrer">See the Vault ($69)</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <span class="pill">100% Free · No Login Required</span>
-      <h1>Free Calculators &amp; Checklists for Freelance Web Designers</h1>
-      <p class="lead">Price projects profitably, quote "quick favors" fairly, and ship clean websites without bloated software or monthly fees.</p>
+      <span class="pill">For freelance web designers</span>
+      <h1>Stop donating unpaid hours.</h1>
+      <p class="lead">Five free tools — and one complete offline Vault — to price your work, protect your scope, and get paid in full. No login. No monthly fees.</p>
       <div class="cta-row">
-        <a class='btn btn-primary' href='/tools/rate-calculator'>Open Rate Calculator →</a>
-        <a href="https://retrotree.itch.io/" class="btn btn-ghost" target="_blank">Offline Apps on Itch.io ($15–$29) →</a>
-        <a href="https://topmate.io/retrotree" class="btn btn-amber" target="_blank">Everyday Packs on Topmate (&#8377;199–&#8377;399 UPI) →</a>
+        <a href="https://retrotree.gumroad.com/l/unpaid-hours-audit" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Run the free Unpaid-Hours Audit →</a>
+        <a href="https://retrotree.gumroad.com/l/retro-tree-vault" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">See the Vault — $69</a>
       </div>
+      <p style="margin:18px auto 0;font-size:.86rem;color:var(--muted);">5 free tools · 32 visual guides · 14-day refund · Offline-first · Built by a working web designer</p>
     </section>
 
     <section class="grid">
@@ -95,64 +95,64 @@
         <span class="tag" style="color:var(--amber);">Pricing Tool</span>
         <h2>Freelance Rate &amp; Package Calculator</h2>
         <p>Turn your monthly take-home goal, expenses, taxes, and billable hours into your real minimum hourly rate and 3 fixed website tiers.</p>
-        <a class='btn btn-ghost' href='/tools/rate-calculator'>Launch Free Tool →</a>
+        <a href="tools/rate-calculator.html" class="btn btn-ghost">Launch Free Tool →</a>
       </article>
 
       <article class="tool-card">
         <span class="tag" style="color:var(--coral);">Margin Guard</span>
         <h2>Scope Creep &amp; Change Order Calculator</h2>
         <p>Enter any extra client request to calculate a fair flat fee with rush surcharge — plus generate a polite, ready-to-send client reply.</p>
-        <a class='btn btn-ghost' href='/tools/change-order-calculator'>Launch Free Tool →</a>
+        <a href="tools/change-order-calculator.html" class="btn btn-ghost">Launch Free Tool →</a>
       </article>
 
       <article class="tool-card">
         <span class="tag" style="color:var(--emerald);">Pre-Launch QA</span>
         <h2>Interactive 28-Point Launch Checklist</h2>
         <p>Catch mobile overflow, broken forms, missing SEO tags, and SSL/DNS mistakes before handing a live site to a paying client.</p>
-        <a class='btn btn-ghost' href='/tools/website-launch-checklist'>Launch Free Tool →</a>
+        <a href="tools/website-launch-checklist.html" class="btn btn-ghost">Launch Free Tool →</a>
       </article>
 
       <article class="tool-card">
         <span class="tag" style="color:var(--sky);">Cashflow Tool</span>
         <h2>Freelance Invoice Generator (PDF)</h2>
         <p>Build clean, watermark-free client invoices in USD ($), INR (₹), EUR (€), or GBP (£) with auto-totals and instant Print-to-PDF.</p>
-        <a class='btn btn-ghost' href='/tools/invoice-generator'>Launch Free Tool →</a>
+        <a href="tools/invoice-generator.html" class="btn btn-ghost">Launch Free Tool →</a>
       </article>
 
       <article class="tool-card">
         <span class="tag" style="color:#a78bfa;">Client Pitch</span>
         <h2>Website Proposal Generator</h2>
         <p>Generate a crisp, scope-protected client proposal with exclusions, timeline, and 50/50 payment terms in 30 seconds.</p>
-        <a class='btn btn-ghost' href='/tools/proposal-generator'>Launch Free Tool →</a>
+        <a href="tools/proposal-generator.html" class="btn btn-ghost">Launch Free Tool →</a>
       </article>
 
       <article class="tool-card" style="border-color:rgba(251,191,36,.45);">
-        <span class="tag" style="color:var(--amber);">Offline Pack · $0+</span>
-        <h2>Freelance Profit Mini Pack</h2>
-        <p>Download the offline rate calculator, 10-point quick QA checklist, and 3 battle-tested client email scripts in one free ZIP.</p>
-        <a href="https://retrotree.gumroad.com/l/unpaid-hours-audit" class="btn btn-amber">Download Free ZIP →</a>
+        <span class="tag" style="color:var(--amber);">Free Audit · $0+</span>
+        <h2>The Unpaid-Hours Audit</h2>
+        <p>Drag 5 honest sliders to calculate the annual hours and dollars you donate to clients — plus a printable PDF report and your #1 fix.</p>
+        <a href="https://retrotree.gumroad.com/l/unpaid-hours-audit" class="btn btn-amber" target="_blank" rel="noopener noreferrer">Run the Free Audit →</a>
       </article>
     </section>
 
     <section class="bundle">
       <div>
-        <span class="pill" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:var(--emerald);">Most Popular · Save 59%</span>
+        <span class="pill" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:var(--emerald);">Most Popular · Save 52%</span>
         <h2>The Complete Retro Tree Vault</h2>
-        <p>Stop piecing together docs before every client project. Get all 6 core kits — Business Dashboard, Client Onboarding, Proposal &amp; Pricing, Website Launch Checklist, Stop Scope Creep, and Get Paid Without Chasing — in one instant offline bundle with a 14-day refund guarantee.</p>
+        <p>Stop piecing together docs before every client project. Get all 5 complete systems — SoloDesk, The Paid-In-Full Toolkit, Proposal-to-Deposit Studio, Scope Shield, and Client Rescue Pack — in one instant offline bundle with a 14-day refund guarantee.</p>
       </div>
       <div class="price-box">
         <strong>$69</strong>
         <div style="margin-bottom:14px;"><s>$145 value</s> · <strong>Save $76 (52% off)</strong></div>
-        <a href="https://retrotree.gumroad.com/l/retro-tree-vault" class="btn btn-primary" style="width:100%;margin-bottom:8px;">Get the Full Vault ($69) →</a>
-        
+        <a href="https://retrotree.gumroad.com/l/retro-tree-vault" class="btn btn-primary" style="width:100%;margin-bottom:8px;" target="_blank" rel="noopener noreferrer">Get the Full Vault ($69) →</a>
+        <div style="font-size:.82rem;color:var(--muted);">Or start free with <a href="https://retrotree.gumroad.com/l/unpaid-hours-audit" style="color:var(--amber);" target="_blank" rel="noopener noreferrer">The Unpaid-Hours Audit ($0+)</a></div>
       </div>
     </section>
 
     <section class="kits-mini">
       <div class="km">
-        <strong>SoloDesk Offline OS ($49)</strong>
-        <span>Responsive HTML template, live copy generator, 8-hr tracker &amp; DNS guide.</span>
-        <a href="https://retrotree.gumroad.com/l/solodesk">View kit →</a>
+        <strong>Simple Invoice &amp; Receipt Maker (&#8377;249 UPI)</strong>
+        <span>India-ready offline PDF maker: Due in 7 Days, 2% late fee, GST split &amp; UPI block.</span>
+        <a href="https://topmate.io/retrotree/2483350" target="_blank">Buy with UPI on Topmate →</a>
       </div>
       <div class="km">
         <strong>Client Rescue Pack ($9)</strong>
@@ -169,10 +169,12 @@
     <section style="margin-bottom:64px;">
       <h2 style="text-align:center;font-size:1.5rem;margin:0 0 18px;">Free Practical Guides</h2>
       <div class="kits-mini" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;">
-        <div class="km"><strong>How to Price a Freelance Website</strong><span>4-step billable-hour formula + 3 fixed package tiers.</span><a href='/guides/freelance-website-pricing-guide'>Read guide →</a></div>
-        <div class="km"><strong>Scope Creep Email Templates</strong><span>Polite two-option replies that protect your margin.</span><a href='/guides/scope-creep-email-templates'>Read guide →</a></div>
-        <div class="km"><strong>28-Point Website Launch Guide</strong><span>5-pass QA checklist including DNS MX safety.</span><a href='/guides/website-launch-checklist-guide'>Read guide →</a></div>
-        <div class="km"><strong>Free Freelance Invoice Guide</strong><span>What every USD/INR invoice needs before you hit send.</span><a href='/guides/free-freelance-invoice-template'>Read guide →</a></div>
+        <div class="km"><strong>How to Price a Freelance Website</strong><span>4-step billable-hour formula + 3 fixed package tiers.</span><a href="guides/freelance-website-pricing-guide.html">Read guide →</a></div>
+        <div class="km"><strong>Scope Creep Email Templates</strong><span>Polite two-option replies that protect your margin.</span><a href="guides/scope-creep-email-templates.html">Read guide →</a></div>
+        <div class="km"><strong>28-Point Website Launch Guide</strong><span>5-pass QA checklist including DNS MX safety.</span><a href="guides/website-launch-checklist-guide.html">Read guide →</a></div>
+        <div class="km"><strong>Free Freelance Invoice Guide</strong><span>What every USD/INR invoice needs before you hit send.</span><a href="guides/free-freelance-invoice-template.html">Read guide →</a></div>
+        <div class="km"><strong>India GST + UPI Invoice Checklist</strong><span>Due in 7 Days, 2% late fee &amp; CGST/SGST/IGST PDF tips.</span><a href="guides/gst-upi-freelance-invoice-india.html">Read guide →</a></div>
+        <div class="km"><strong>Unpaid-Hours Audit Guide</strong><span>Find the 5 leaks cutting your effective hourly rate in half.</span><a href="guides/unpaid-hours-audit-freelance-guide.html">Read guide →</a></div>
       </div>
     </section>
   </main>
